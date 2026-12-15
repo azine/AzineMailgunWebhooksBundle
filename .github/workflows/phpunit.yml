@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -52,6 +53,10 @@ jobs:
       - name: Install dependencies (lowest)
         if: matrix.dependency-mode == 'lowest'
         run: composer update --prefer-lowest --prefer-stable --prefer-dist
+
+      - name: Audit resolved dependencies before publishing
+        if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
+        run: composer audit --locked --no-plugins --abandoned=report
 
       - name: Lint PHP
         run: find src Tests -name '*.php' -print0 | xargs -0 -n1 php -l
