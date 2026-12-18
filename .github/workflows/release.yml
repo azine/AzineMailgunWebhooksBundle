@@ -8,7 +8,7 @@ on:
         type: choice
         options: [patch, minor, major]
   workflow_run:
-    workflows: [Dependency security, CI]
+    workflows: [Security Update, Tests]
     types: [completed]
     branches: [master]
 
